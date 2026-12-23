@@ -15,9 +15,9 @@ def sentences(text):
 
 def features(sentence):
     # Normalize contractions so "isn't" carries the same negation as "not".
-    text = sentence.lower().replace("?", "'")
-    text = re.sub(r"\bcannot\b|\bcan['’]t\b", "can not", text)
-    text = re.sub(r"n['?]t\b", " not", text)
+    text = sentence.lower().replace("\u2019", "'")
+    text = re.sub(r"\bcannot\b|\bcan['\u2019]t\b", "can not", text)
+    text = re.sub(r"n['\u2019]t\b", " not", text)
     text = re.sub(r"\byou\b", "customers", text)
     text = re.sub(r"\bcan\b", "may", text)
     numbers = set(re.findall(r"\b\d+(?:\.\d+)?\b", text))

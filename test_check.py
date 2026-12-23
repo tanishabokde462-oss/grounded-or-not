@@ -42,6 +42,10 @@ class CheckerTests(unittest.TestCase):
         rows = list(check(reference, "Final-sale clearance items can be returned."))
         self.assertEqual([row[1] for row in rows], ["unsupported"])
 
+    def test_curly_apostrophe_negation(self):
+        self.assertEqual(compare("The door isn\u2019t open.", "The door is not open.")[1], "supported")
+        self.assertEqual(compare("The door isn\u2019t open.", "The door is open.")[1], "unsupported")
+
     def test_numbered_reference(self):
         self.assertEqual(sentences("1. First rule.\n2. Second rule."), ["First rule.", "Second rule."])
 
